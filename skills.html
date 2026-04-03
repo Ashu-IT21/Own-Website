@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills | DevPortfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --bg2: #f0f4f8; --bg3: #e2e8f0;
+      --accent: #58a6ff; --text: #0d1117; --text-muted: #4a5568;
+      --border: #cbd5e0; --radius: 12px;
+      --nav-bg: #15803d; --nav-border: #166534; --nav-text: #dcfce7;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-left: 220px; }
+    a { color: var(--accent); text-decoration: none; }
+
+    /* SIDEBAR NAV */
+    nav {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 220px; z-index: 100;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2rem 1rem;
+      background: var(--nav-bg); border-right: 1px solid var(--nav-border);
+    }
+    .nav-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin-bottom: 0.7rem; }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; text-align: center; margin-bottom: 2rem; color: #e6edf3; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; width: 100%; }
+    .nav-links li a {
+      display: flex; align-items: center; gap: 0.6rem;
+      color: var(--nav-text); font-size: 0.95rem;
+      padding: 0.6rem 1rem; border-radius: 8px;
+      transition: background 0.2s, color 0.2s; width: 100%;
+    }
+    .nav-links li a:hover, .nav-links li a.active { background: #166534; color: #ffffff; }
+    .nav-links li a.active { border-left: 3px solid #ffffff; padding-left: calc(1rem - 3px); }
+    .hamburger { display: none; background: none; border: none; color: #000000; font-size: 1.5rem; font-weight: 900; cursor: pointer; position: fixed; top: 1rem; left: 1rem; z-index: 200; }
+
+    /* SECTION */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    #skills { padding: 4rem 0; min-height: 100vh; }
+    .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; text-align: center; margin-bottom: 0.5rem; }
+    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 3rem; }
+
+    /* SKILL CARDS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-bottom: 3rem;
+    }
+    .skill-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .skill-icon { font-size: 1.6rem; color: var(--accent); margin-bottom: 0.8rem; }
+    .skill-card h3 { margin-bottom: 0.8rem; font-size: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tags span {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 20px; padding: 0.2rem 0.7rem;
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+
+    /* PROGRESS BARS */
+    .progress-section { margin-bottom: 3rem; }
+    .progress-section h3 { font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--text-muted); }
+    .progress-item { margin-bottom: 1.2rem; }
+    .progress-label { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.9rem; }
+    .progress-label span:last-child { color: var(--accent); font-weight: 600; }
+    .progress-bar { background: var(--bg3); border-radius: 20px; height: 8px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 20px; background: var(--accent); }
+
+    /* TOOLS */
+    .tools-row {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem 2rem;
+    }
+    .tools-row h3 { font-size: 1rem; margin-bottom: 1rem; color: var(--text-muted); }
+    .tools-list { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.4rem 0.9rem;
+      font-size: 0.85rem; color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .tool-badge:hover { border-color: var(--accent); }
+    .tool-badge i { color: var(--accent); }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem; color: var(--text-muted); border-top: 1px solid var(--border); font-size: 0.9rem; margin-top: 2rem; }
+    footer i { color: #ff7b72; }
+
+    @media (max-width: 768px) {
+      body { padding-left: 0; }
+      nav { position: fixed; top: 0; left: -220px; bottom: 0; transition: left 0.3s; }
+      nav.open { left: 0; }
+      .hamburger { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+  <nav id="sidebar">
+    <img src="ashu.jpg" alt="Profile photo" class="nav-avatar" />
+    <div class="nav-logo">Dev<span>Portfolio</span></div>
+    <ul class="nav-links">
+      <li><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="about.html"><i class="fas fa-user"></i> About</a></li>
+      <li><a href="skills.html" class="active"><i class="fas fa-code"></i> Skills</a></li>
+      <li><a href="projects.html"><i class="fas fa-folder"></i> Projects</a></li>
+      <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+  </nav>
+  <script>
+    document.getElementById('hamburger').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+  </script>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Core Technical Skills</h2>
+      <p class="section-sub">Technologies I work with, organized by category</p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fas fa-code"></i></div>
+          <h3>Programming Languages</h3>
+          <div class="tags">
+            <span>PHP</span><span>Java</span><span>JavaScript</span>
+            <span>C++</span><span>C#</span><span>SQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fas fa-globe"></i></div>
+          <h3>Web Development</h3>
+          <div class="tags">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+            <span>PHP</span><span>Responsive Design</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Mobile Development</h3>
+          <div class="tags">
+            <span>Android Development</span><span>Android Studio</span>
+            <span>Java (Android)</span><span>XML Layouts</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fas fa-database"></i></div>
+          <h3>Database</h3>
+          <div class="tags">
+            <span>MySQL</span><span>SQL Queries</span>
+            <span>Database Design</span><span>XAMPP</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fas fa-tools"></i></div>
+          <h3>Dev Tools &amp; IDEs</h3>
+          <div class="tags">
+            <span>NetBeans</span><span>Android Studio</span>
+            <span>VS Code</span><span>XAMPP</span><span>Git</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fas fa-brain"></i></div>
+          <h3>Concepts</h3>
+          <div class="tags">
+            <span>OOP</span><span>System Analysis &amp; Design</span>
+            <span>Operating Systems</span><span>Networking</span>
+            <span>Numerical Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFICIENCY BARS -->
+      <div class="progress-section">
+        <h3><i class="fas fa-chart-bar"></i> &nbsp;Proficiency Level</h3>
+        <div class="progress-item">
+          <div class="progress-label"><span>PHP &amp; MySQL</span><span>85%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>HTML &amp; CSS</span><span>90%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>JavaScript</span><span>75%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Java (Android)</span><span>80%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>C++ / C#</span><span>65%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>SQL &amp; Database Design</span><span>82%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="tools-row">
+        <h3><i class="fas fa-wrench"></i> &nbsp;Tools &amp; Software</h3>
+        <div class="tools-list">
+          <span class="tool-badge"><i class="fab fa-github"></i> GitHub</span>
+          <span class="tool-badge"><i class="fas fa-server"></i> XAMPP</span>
+          <span class="tool-badge"><i class="fas fa-laptop-code"></i> NetBeans</span>
+          <span class="tool-badge"><i class="fab fa-android"></i> Android Studio</span>
+          <span class="tool-badge"><i class="fas fa-code"></i> VS Code</span>
+          <span class="tool-badge"><i class="fas fa-database"></i> MySQL Workbench</span>
+          <span class="tool-badge"><i class="fab fa-git-alt"></i> Git</span>
+          <span class="tool-badge"><i class="fas fa-terminal"></i> CMD / Terminal</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>Built with <i class="fas fa-heart"></i> in Ethiopia &nbsp;&middot;&nbsp; &copy; 2026 IT Student Portfolio</p>
+  </footer>
+
+</body>
+</html>

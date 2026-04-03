@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education | DevPortfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --bg2: #f0f4f8; --bg3: #e2e8f0;
+      --accent: #58a6ff; --text: #0d1117; --text-muted: #4a5568;
+      --border: #cbd5e0; --radius: 12px;
+      --nav-bg: #15803d; --nav-border: #166534; --nav-text: #dcfce7;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+
+    /* SIDEBAR NAV */
+    nav {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 220px; z-index: 100;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2rem 1rem;
+      background: var(--nav-bg); border-right: 1px solid var(--nav-border);
+    }
+    .nav-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin-bottom: 0.7rem; }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; text-align: center; margin-bottom: 2rem; color: #e6edf3; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; width: 100%; }
+    .nav-links li a {
+      display: flex; align-items: center; gap: 0.6rem;
+      color: var(--nav-text); font-size: 0.95rem;
+      padding: 0.6rem 1rem; border-radius: 8px;
+      transition: background 0.2s, color 0.2s; width: 100%;
+    }
+    .nav-links li a:hover, .nav-links li a.active { background: #166534; color: #ffffff; }
+    .nav-links li a.active { border-left: 3px solid #ffffff; padding-left: calc(1rem - 3px); }
+    .hamburger { display: none; background: none; border: none; color: #000000; font-size: 1.5rem; font-weight: 900; cursor: pointer; position: fixed; top: 1rem; left: 1rem; z-index: 200; }
+    body { padding-left: 220px; }
+
+    /* SECTION */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    #education { padding: 4rem 0; background: var(--bg2); min-height: 100vh; }
+    .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; text-align: center; margin-bottom: 0.5rem; }
+    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 3rem; }
+
+    .edu-card {
+      display: flex; gap: 2rem;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2rem;
+    }
+    .edu-icon { font-size: 2.5rem; color: var(--accent); }
+    .edu-right h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .edu-degree { color: var(--accent); margin-bottom: 0.3rem; }
+    .edu-year { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.2rem; }
+    .coursework h4 { margin-bottom: 0.6rem; font-size: 0.9rem; color: var(--text-muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tags span {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 0.2rem 0.7rem;
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem; color: var(--text-muted); border-top: 1px solid var(--border); font-size: 0.9rem; }
+    footer i { color: #ff7b72; }
+
+    @media (max-width: 768px) {
+      body { padding-left: 0; }
+      nav { position: fixed; top: 0; left: -220px; bottom: 0; transition: left 0.3s; }
+      nav.open { left: 0; }
+      .hamburger { display: block; }
+      .edu-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+  <nav id="sidebar">
+    <img src="ashu.jpg" alt="Profile photo" class="nav-avatar" />
+    <div class="nav-logo">Dev<span>Portfolio</span></div>
+    <ul class="nav-links">
+      <li><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="about.html"><i class="fas fa-user"></i> About</a></li>
+      <li><a href="skills.html"><i class="fas fa-code"></i> Skills</a></li>
+      <li><a href="projects.html"><i class="fas fa-folder"></i> Projects</a></li>
+      <li><a href="education.html" class="active"><i class="fas fa-graduation-cap"></i> Education</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+  </nav>
+  <script>
+    document.getElementById('hamburger').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+  </script>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <p class="section-sub">Academic background and relevant coursework</p>
+      <div class="edu-card">
+        <div class="edu-left">
+          <div class="edu-icon"><i class="fas fa-university"></i></div>
+        </div>
+        <div class="edu-right">
+          <h3>Debire Tabor University, Ethiopia</h3>
+          <p class="edu-degree">B.Sc. in Information Technology</p>
+          <p class="edu-year"><i class="fas fa-calendar-alt"></i> Expected Graduation: 2027 &nbsp;|&nbsp; Currently: 3rd Year</p>
+          <div class="coursework">
+            <h4>Relevant Coursework</h4>
+            <div class="tags">
+              <span>Mobile App Development</span>
+              <span>Systems Analysis &amp; Design</span>
+              <span>Operating Systems</span>
+              <span>Networking</span>
+              <span>Java Programming</span>
+              <span>Database Management</span>
+              <span>Web Development</span>
+              <span>C++ Programming</span>
+              <span>Event-Driven Programming (C#)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built with <i class="fas fa-heart"></i> in Ethiopia &nbsp;&middot;&nbsp; &copy; 2026 IT Student Portfolio</p>
+  </footer>
+
+</body>
+</html>
